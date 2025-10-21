@@ -103,8 +103,8 @@ public class SysRegisterService
     public void validateCaptcha(String username, String code, String uuid)
     {
         String verifyKey = CacheConstants.CAPTCHA_CODE_KEY + StringUtils.nvl(uuid, "");
-        String captcha = redisCache.getCacheObject(verifyKey);
-        redisCache.deleteObject(verifyKey);
+        String captcha = redisCache.get(verifyKey);
+        redisCache.del(verifyKey);
         if (captcha == null)
         {
             throw new CaptchaExpireException();
